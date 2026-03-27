@@ -1,14 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './App.css';
 
-const SYLLABLES = [
-  'ba', 'be', 'bi', 'bo', 'bu', 'by',
-  'ca', 'ce', 'ci', 'co', 'cu', 'cy',
-  'fe', 'fi', 'fo', 'fu', 'fy',
-  'ga', 'ge', 'gi', 'go', 'gu', 'gy',
-  'ha', 'he', 'hi', 'ho', 'hu', 'hy',
-  'ja', 'je', 'jo', 'ju'
-];
+const SYLLABLES = ['łu', 'ły', 'ma', 'my', 'ra', 'ro', 'ry', 'so', 'sy', 'ta'];
 
 const VOWELS = new Set(['a', 'e', 'i', 'o', 'u', 'y', 'ą', 'ę', 'ó']);
 const LEGO_WIDTHS = [2, 3, 4]; // Wypustki
@@ -80,7 +73,7 @@ const LegoBrick = ({
 };
 
 function App() {
-  const [targetSyllable, setTargetSyllable] = useState<string>('ba');
+  const [targetSyllable, setTargetSyllable] = useState<string>('łu');
   const [spinningItems, setSpinningItems] = useState<string[]>([]);
   const [spinPhase, setSpinPhase] = useState<'idle' | 'spinning' | 'waiting'>('idle');
   const slotRef = useRef<HTMLDivElement>(null);
@@ -112,7 +105,7 @@ function App() {
   }, [spinPhase]);
 
   useEffect(() => {
-    setSpinningItems(['ba']);
+    setSpinningItems(['łu']);
   }, []);
 
   const addRandomLego = () => {
@@ -283,7 +276,7 @@ function App() {
         onPointerLeave={handlePointerUpBoard}
     >
       <div className="header">
-        <h1 className="title">Losowanie i budowanie z Kubą</h1>
+        <h1 className="title">Losowanie i budowanie z Kubą - częśc 2.</h1>
       </div>
 
       <div className="main-content">
